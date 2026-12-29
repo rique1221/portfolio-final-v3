@@ -158,3 +158,8 @@ main { overflow-x: hidden; }
 .puxador { height: 14px; margin: -12px -16px 4px; display: grid; place-items: center; cursor: ns-resize; touch-action: none; }
 .puxador::before { content: ""; width: 60px; height: 4px; border-radius: 4px; background: var(--linha); }
 .puxador:hover::before, .puxador:focus-visible::before { background: var(--azul); }
+
+/* tema de Marte: o astro do fundo é Júpiter */
+:root[data-tema="marte"] {
+  --astro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3CclipPath id='c'%3E%3Ccircle cx='50' cy='50' r='48'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath fill='%23d8b48a' d='M0 0h100v100H0z'/%3E%3Cpath fill='%23a8744f' d='M0 14h100v9H0zM0 62h100v11H0z'/%3E%3Cpath fill='%23f1e0c5' d='M0 27h100v11H0zM0 76h100v7H0z'/%3E%3Cpath fill='%23b9825a' d='M0 42h100v8H0zM0 86h100v14H0zM0 0h100v8H0z'/%3E%3Cellipse cx='66' cy='67' rx='12' ry='7' fill='%23c0492f'/%3E%3C/g%3E%3C/svg%3E");
+}
