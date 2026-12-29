@@ -14,10 +14,11 @@
   --texto: #ffe8dc;  --suave: #e3ab93;
   --azul: #ff8c42;   --verde: #ffd166;   --rosa: #ff5d5d;    --estado: #ff8c42;
   --mar: #c1440e;    --solo: #8a2c0b;
-  /* Júpiter: mancha vermelha + faixas */
+  /* Júpiter: brilho e sombra, mancha e faixas curvas suaves nos tons de Marte */
   --astro:
-    radial-gradient(ellipse 9px 5px at 66% 68%, #b8402a 90%, transparent),
-    linear-gradient(175deg, #a9805f 10%, #e8d3b0 10% 24%, #b5714a 24% 36%, #f3e6cc 36% 47%, #cf9f74 47% 58%, #a45f3f 58% 71%, #ead7b5 71% 83%, #9c7456 83%);
+    radial-gradient(circle at 32% 28%, #ffe8dc66, transparent 42%, #2b0f0a99 88%),
+    radial-gradient(ellipse 11px 7px at 66% 66%, #c1440ecc 25%, #c1440e00),
+    radial-gradient(150% 100% at 50% -55%, #b9714f 55%, #f0c3a0 68%, #d9804c 78%, #ffdcc0 89%, #e39160 99%, #b85c34 109%, #eeb48c 121%, #c46f45 134%, #8f4a30 150%);
 }
 :root[data-tema="lua"] {
   --fundo: #0b1026;  --painel: #070a1a;  --cartao: #161d3f;  --linha: #2e3970;
@@ -72,6 +73,7 @@ main { flex: 1; min-width: 0; padding: 32px; overflow: hidden auto; overscroll-b
 
 /* astro pequeno no canto (muda com o tema) */
 .codigo::after { content: ""; position: absolute; top: 24px; right: 30px; width: 72px; height: 72px; border-radius: 50%; background: var(--astro); background-size: cover; pointer-events: none; }
+:root[data-tema="marte"] .codigo::after { box-shadow: 0 0 24px #ff8c4255; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 6px 16px; background: var(--estado); color: #070b1a; }
 footer a { color: inherit; margin-left: 10px; }
