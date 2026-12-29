@@ -10,7 +10,7 @@ const piadas = [
 ];
 
 /* ==========================================================
-   2. TEMAS: codigo (Terra, o normal), marte e lua
+   2. TEMAS: codigo (Terra, o normal), marte e lua!!
    ========================================================== */
 const raiz = document.documentElement;
 
