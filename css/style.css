@@ -1,0 +1,160 @@
+/* ==========================================================
+   1. CORES DE CADA TEMA
+   ========================================================== */
+:root {                          /* planeta Terra (normal) */
+  --fundo: #03101f;  --painel: #07203a;  --cartao: #0e2f4f;  --linha: #1f5578;
+  --texto: #f0f8ff;  --suave: #b7d3e8;
+  --azul: #5cc8ff;   --verde: #7ed957;   --rosa: #8fe3c0;    --estado: #7ed957;
+  --mar: #1668c4;    --solo: #4caf50;
+  color-scheme: dark;
+}
+:root[data-tema="marte"] {
+  --fundo: #2b0f0a;  --painel: #1f0a06;  --cartao: #43180f;  --linha: #6e2c1b;
+  --texto: #ffe8dc;  --suave: #e3ab93;
+  --azul: #ff8c42;   --verde: #ffd166;   --rosa: #ff5d5d;    --estado: #ff8c42;
+  --mar: #c1440e;    --solo: #8a2c0b;
+}
+:root[data-tema="lua"] {
+  --fundo: #0b1026;  --painel: #070a1a;  --cartao: #161d3f;  --linha: #2e3970;
+  --texto: #f4f6ff;  --suave: #b4bde6;
+  --azul: #9fd8ff;   --verde: #ffe9a3;   --rosa: #c9b6ff;    --estado: #ffe9a3;
+  --mar: #d9d9e3;    --solo: #a5a5b5;
+}
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* estrelas + grelha de circuito */
+  background:
+    radial-gradient(#fff 1px, transparent 1.5px) 0 0 / 97px 113px,
+    radial-gradient(#ffffff77 1px, transparent 1.5px) 41px 57px / 149px 131px,
+    linear-gradient(color-mix(in srgb, var(--azul) 7%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, color-mix(in srgb, var(--azul) 7%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(ellipse at 80% 10%, color-mix(in srgb, var(--azul) 22%, transparent), transparent 55%),
+    var(--fundo);
+  color: var(--texto);
+  font: 16px/1.65 "Exo 2", system-ui, sans-serif;
+}
+a { color: var(--azul); }
+p { color: var(--suave); max-width: 62ch; }
+/* astro no fundo: lua no tema Terra, Terra nos temas Lua e Marte */
+:root { --astro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23d9d9e3'/%3E%3Cg fill='%23a5a5b5'%3E%3Ccircle cx='34' cy='32' r='11'/%3E%3Ccircle cx='66' cy='58' r='15'/%3E%3Ccircle cx='36' cy='72' r='7'/%3E%3Ccircle cx='68' cy='24' r='6'/%3E%3C/g%3E%3C/svg%3E"); }
+:root[data-tema="lua"], :root[data-tema="marte"] { --astro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231668c4'/%3E%3Cpath fill='%234caf50' d='M18 26q18-18 36-8t4 22q-16 2-12 18t-10 20q-6-20-18-22t0-30zM62 48q18-10 30 4t-8 30q-16 8-16-8t-6-26z'/%3E%3C/svg%3E"); }
+main { background: var(--astro) no-repeat right 30px top 30px / 70px; }
+
+/* ==========================================================
+   3. NAVE: CABEÇALHO, PAINEL E ECRÃ
+   ========================================================== */
+.titulo, footer, aside, .term { font-family: "Share Tech Mono", monospace; font-size: 15px; }
+.titulo, aside, .term { background: color-mix(in srgb, var(--painel) 88%, transparent); }
+.titulo { display: flex; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--linha); }
+.titulo a { color: var(--texto); text-decoration: none; letter-spacing: .08em; }
+.luz { width: 10px; height: 10px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 10px var(--verde); }
+
+.ide { flex: 1; display: flex; }
+aside { width: 210px; flex-shrink: 0; border-right: 1px solid var(--linha); padding: 0 12px; }
+aside p { margin: 16px 8px 10px; font-size: 13px; }
+nav a { display: block; margin-bottom: 6px; padding: 8px 12px; border: 1px solid transparent; color: var(--suave); text-decoration: none; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+nav a:hover, nav a[aria-current] { background: var(--cartao); border-color: var(--azul); color: var(--azul); }
+
+.editor { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.codigo { flex: 1; display: flex; }
+main { flex: 1; min-width: 0; padding: 32px; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 6px 16px; background: var(--estado); color: #070b1a; }
+footer a { color: inherit; margin-left: 10px; }
+
+/* Início: texto à esquerda, órbita à direita */
+.hero-simples { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+.hero-simples > div:first-child { flex: 1 1 320px; }
+.orbita { position: relative; width: 260px; height: 260px; margin: auto; display: grid; place-items: center; }
+.planeta { position: relative; overflow: hidden; width: 190px; height: 190px; border-radius: 50%; background: var(--mar); box-shadow: 0 0 40px color-mix(in srgb, var(--azul) 70%, transparent); }
+.planeta::before { content: ""; position: absolute; inset: 0; background: var(--solo); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Cpath d='M30 40q40-30 80-5t20 40q-30 5-30 30t-25 25q-5-40-30-45T30 40zM110 135q30-10 35 15t-20 45q-20-20-15-60zM200 45q30-25 60-10t10 30q-25 0-20 15t35 20q0 40-30 65q-25-30-25-55q-35-5-30-65zM280 30q60-25 100 15t-20 50q-20-25-50-15t-30-50zM340 140q30-10 40 15t-30 20z'/%3E%3C/svg%3E") 0 0 / 380px 190px repeat-x; animation: girar 24s linear infinite; }
+/* sombra e brilho para parecer uma esfera */
+.planeta::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #ffffff55, transparent 35%, #000a 80%); }
+@keyframes girar { to { mask-position: 380px 0; } }
+.anel { position: absolute; inset: 4px; border: 1px dashed var(--linha); border-radius: 50%; animation: orbitar 14s linear infinite; }
+.anel i { position: absolute; top: -18px; left: calc(50% - 14px); font-style: normal; font-size: 28px; }
+@keyframes orbitar { to { rotate: 1turn; } }
+
+/* ==========================================================
+   4. CONTEÚDO
+   ========================================================== */
+h1, h2 { font-family: "Exo 2", sans-serif; line-height: 1.2; }
+h1 { font-size: clamp(1.8rem, 4.5vw, 3rem); margin: 0 0 18px; color: var(--azul); }
+h1:has(#escrita) { min-height: 2.4em; color: var(--verde); }
+h2 { font-size: 1.2rem; color: var(--rosa); }
+.sobretitulo { font-family: "Share Tech Mono", monospace; }
+.cursor { display: inline-block; width: 3px; height: .95em; margin-left: 4px; vertical-align: -.1em; background: var(--texto); animation: piscar 1s steps(1) infinite; }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { padding: 9px 18px; border: 1px solid var(--azul); border-radius: 6px; background: var(--azul); color: #11111b; font-weight: 600; text-decoration: none; transition: transform .2s; }
+.btn.sec { background: none; color: var(--azul); }
+.btn:hover { transform: translateY(-3px); }
+
+.grelha { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }
+.card { overflow: hidden; background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; transition: transform .25s, border-color .25s; animation: entrar .6s ease both; }
+.card:hover { transform: translateY(-6px); border-color: var(--c); }
+.capa { height: 110px; display: grid; place-items: center; font-size: 3rem; background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 40%, #11111b)); }
+.corpo { padding: 16px 18px 20px; }
+.corpo span { color: var(--verde); font: 12px "Share Tech Mono", monospace; }
+.corpo h2 { margin: 4px 0; }
+
+.skills { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
+.skills li { padding: 6px 14px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 6px; color: var(--verde); font-family: "Share Tech Mono", monospace; }
+
+/* ==========================================================
+   5. TERMINAL
+   ========================================================== */
+.term { padding: 12px 16px; border-top: 1px solid var(--linha); }
+.term-titulo { margin: 0 0 6px; font-size: 12px; }
+#out { height: 140px; overflow: auto; white-space: pre-wrap; }
+.term label { display: flex; gap: 10px; color: var(--verde); }
+.term input { flex: 1; min-width: 0; background: none; border: 0; color: var(--texto); font: inherit; font-size: 16px; }
+
+/* ==========================================================
+   6. ANIMAÇÕES E TELEMÓVEL
+   ========================================================== */
+@keyframes piscar { 50% { opacity: 0; } }
+@keyframes entrar { from { opacity: 0; translate: 0 24px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+@media (max-width: 700px) {
+  .ide { flex-direction: column; }
+  aside { width: auto; padding: 8px 12px 2px; border-right: 0; }
+  aside p { display: none; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 6px; }
+  main { padding: 20px; }
+}
+
+/* ==========================================================
+   7. PÁGINA PRESA (sem scroll) E BOTÕES
+   ========================================================== */
+html, body { height: 100%; overflow: hidden; }
+body { height: 100dvh; min-height: 0; }
+.ide, .editor, .codigo { min-height: 0; }
+main { overflow-y: auto; overscroll-behavior: contain; }  /* só o centro desliza, se não couber */
+h1:has(#escrita) { height: 2.4em; min-height: 0; overflow: hidden; font-size: clamp(1.6rem, 4vw, 2.6rem); }
+#out { height: 66px; }
+@media (max-width: 700px) {
+  nav a { padding: 4px 8px; margin-bottom: 4px; }
+  .orbita { width: 200px; height: 200px; }
+  .planeta { width: 140px; height: 140px; }
+  .planeta::before { mask-size: 280px 140px; }
+    #out { height: 48px; }
+}
+
+/* sem deslizar para o lado: a órbita a rodar fica contida na sua caixa */
+main { overflow-x: hidden; }
+.orbita { overflow: hidden; }
+.anel { inset: 22px; }
+
+/* barra para ajustar a altura da linha de comandos */
+.puxador { height: 14px; margin: -12px -16px 4px; display: grid; place-items: center; cursor: ns-resize; touch-action: none; }
+.puxador::before { content: ""; width: 60px; height: 4px; border-radius: 4px; background: var(--linha); }
+.puxador:hover::before, .puxador:focus-visible::before { background: var(--azul); }
